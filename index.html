@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909"><title>ROSEVA FITNESS</title>
+<style>
+:root{--bg:#090909;--panel:#171717;--panel2:#202020;--red:#ef3038;--muted:#aaa;--line:#303030;--white:#f7f7f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 18px 16px;background:linear-gradient(135deg,#24090b,#090909 70%);border-bottom:1px solid #361719}
+.brand{font-weight:900;letter-spacing:2px;font-size:22px}.brand span{color:var(--red)}.sub{color:#bbb;font-size:12px;margin-top:4px}
+main{max-width:720px;margin:auto;padding:14px 14px 90px}.hero{background:linear-gradient(130deg,#241012,#171717);border:1px solid #482025;border-radius:18px;padding:17px;margin:4px 0 14px}
+h1{font-size:24px;margin:0 0 6px}.muted{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.stat{background:#111;border-radius:12px;padding:10px}.stat b{display:block;font-size:19px}.stat small{color:#aaa}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#111;border-top:1px solid #333;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:#aaa;font-size:11px;padding:5px}nav button.active{color:#ff555b}
+section.page{display:none}section.page.active{display:block}
+h2{font-size:18px;margin:20px 2px 10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin:9px 0}
+.row{display:flex;gap:12px;align-items:center}.grow{flex:1}.pill{font-size:11px;color:#ff8589;background:#3a1518;padding:5px 8px;border-radius:20px}
+button.primary{background:var(--red);color:white;border:0;border-radius:11px;padding:11px 14px;font-weight:700}
+button.secondary{background:#292929;color:white;border:1px solid #444;border-radius:10px;padding:9px 12px}
+input,select,textarea{background:#101010;color:white;border:1px solid #444;border-radius:9px;padding:10px;width:100%;margin:5px 0}
+.exercise{display:grid;grid-template-columns:94px 1fr;gap:12px;align-items:center}
+.demo{height:100px;background:#101010;border-radius:12px;display:grid;place-items:center;overflow:hidden}
+svg{width:90px;height:90px}.stick{stroke:#f2f2f2;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.moving{transform-origin:45px 47px;animation:move 2s ease-in-out infinite alternate}
+@keyframes move{from{transform:rotate(-13deg) translateY(-2px)}to{transform:rotate(13deg) translateY(3px)}}
+@keyframes squat{from{transform:translateY(0) scaleY(1)}to{transform:translateY(8px) scaleY(.84)}}
+.squat{transform-origin:45px 60px;animation:squat 1.6s ease-in-out infinite alternate}
+@keyframes curl{from{transform:rotate(25deg)}to{transform:rotate(-35deg)}}
+.curl{transform-origin:45px 45px;animation:curl 1.4s ease-in-out infinite alternate}
+ul{padding-left:19px;margin:7px 0;color:#ddd;font-size:13px}li{margin:4px 0}
+.day{display:flex;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid #333}.day:last-child{border:0}
+label{font-size:12px;color:#bbb}.notice{border-left:3px solid var(--red);padding:10px;background:#211416;border-radius:7px;color:#ddd;font-size:13px}
+.progressbar{height:9px;background:#333;border-radius:9px;overflow:hidden}.progressbar i{display:block;height:100%;background:var(--red);width:0}
+.small{font-size:12px;color:#aaa}.hidden{display:none}
+.voicebar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.model3d{height:150px;display:grid;place-items:center;background:radial-gradient(circle,#292020,#101010);border-radius:14px;perspective:500px;overflow:hidden}.person3d{position:relative;width:90px;height:125px;transform-style:preserve-3d;animation:turn3d 5s ease-in-out infinite alternate}.body3d{position:absolute;left:34px;top:28px;width:24px;height:43px;border-radius:12px;background:linear-gradient(90deg,#777,#eee 45%,#555);transform:rotateY(18deg);box-shadow:8px 3px 0 #333}.head3d{position:absolute;left:36px;top:4px;width:20px;height:20px;border-radius:50%;background:linear-gradient(90deg,#aaa,#f3c9a9,#777);transform:translateZ(5px)}.limb3d{position:absolute;width:10px;height:43px;border-radius:8px;background:linear-gradient(90deg,#555,#ddd,#555);transform-origin:top center}.armL{left:34px;top:33px;animation:arm3d 1.5s ease-in-out infinite alternate}.armR{left:48px;top:33px;animation:arm3d 1.5s ease-in-out infinite alternate-reverse}.legL{left:38px;top:67px;animation:leg3d 1.8s ease-in-out infinite alternate}.legR{left:48px;top:67px;animation:leg3d 1.8s ease-in-out infinite alternate-reverse}.person3d[data-exercise="squat"] .legL,.person3d[data-exercise="squat"] .legR{animation-name:legSquat}.person3d[data-exercise="push-ups"]{transform:rotateZ(72deg) scale(.85)}.person3d[data-exercise="plank"]{transform:rotateZ(72deg) scale(.85)}.person3d[data-exercise="dumbbell biceps curl"] .armL,.person3d[data-exercise="dumbbell biceps curl"] .armR{animation-name:armCurl}.person3d[data-exercise="standing shoulder press"] .armL,.person3d[data-exercise="standing shoulder press"] .armR{animation-name:armPress}@keyframes legSquat{from{transform:rotateX(0deg)}to{transform:rotateX(45deg)}}@keyframes armCurl{from{transform:rotateZ(35deg)}to{transform:rotateZ(-65deg)}}@keyframes armPress{from{transform:rotateZ(30deg)}to{transform:rotateZ(-155deg)}}@keyframes turn3d{from{transform:rotateY(-18deg)}to{transform:rotateY(18deg)}}@keyframes arm3d{from{transform:rotateX(8deg) rotateZ(18deg)}to{transform:rotateX(-10deg) rotateZ(-28deg)}}@keyframes leg3d{from{transform:rotateX(-8deg)}to{transform:rotateX(24deg)}}
+</style></head>
+<body>
+<header><div class="brand">ROSEVA <span>FITNESS</span></div><div class="sub">HOME GYM • TRAIN SMART • GET STRONG</div></header>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><div class="pill">YOUR PERSONAL HOME GYM</div><h1>Build strength. Move well.</h1><div class="muted">तुम्हारा वर्कआउट, शाकाहारी डाइट और प्रोग्रेस एक जगह।</div>
+ <div class="stats"><div class="stat"><b>57–58</b><small>वजन (kg)</small></div><div class="stat"><b>16</b><small>उम्र</small></div><div class="stat"><b>3 दिन</b><small>शुरुआती ट्रेनिंग</small></div></div></div>
+ <h2>आज का प्लान</h2><div class="card" id="today"></div>
+ <h2>तुम्हारा साप्ताहिक शेड्यूल</h2><div class="card" id="week"></div>
+ <div class="notice">तुम अभी 16 साल के हो: हल्के/मध्यम वजन, साफ तकनीक और वयस्क की निगरानी रखो। भारी बारबेल लिफ्ट अकेले मत करो।</div>
+</section>
+<section id="workout" class="page">
+ <h2>Exercise Library</h2><p class="muted">आर्टिकुलेटेड 3D-स्टाइल मानव मॉडल और हिंदी वॉइस संकेत। यह फोटोरियलिस्टिक मानव वीडियो नहीं है।</p>
+ <div class="card"><label>3D मॉडल के लिए एक्सरसाइज चुनें</label><select id="modelExercise" onchange="setModelExercise()"><option>Squat</option><option>Push-ups</option><option>Dumbbell Biceps Curl</option><option>Standing Shoulder Press</option><option>Plank</option><option>Reverse Lunge</option></select><div class="model3d" id="modelStage" aria-label="3D articulated human exercise model"><div class="person3d" id="humanModel"><div class="head3d"></div><div class="body3d"></div><div class="limb3d armL"></div><div class="limb3d armR"></div><div class="limb3d legL"></div><div class="limb3d legR"></div></div></div><div class="voicebar"><button class="primary" onclick="speakHindi('धीरे और नियंत्रण के साथ एक्सरसाइज करें। पीठ को आरामदायक सीध में रखें। सांस न रोकें।')">▶ हिंदी निर्देश सुनें</button><button class="secondary" onclick="stopHindi()">आवाज़ बंद</button></div><p class="small">यह रीयल-टाइम मोशन-कैप्चर नहीं है; मॉडल चुनी हुई एक्सरसाइज का अनुमानित मूवमेंट दिखाता है।</p></div>
+ <h2>कैमरा पोश्चर चेक</h2><div class="card"><label>किस एक्सरसाइज का फॉर्म जाँचना है?</label><select id="poseExercise"><option>Squat</option><option>Push-ups</option><option>Dumbbell Biceps Curl</option><option>Standing Shoulder Press</option><option>Plank</option><option>Reverse Lunge</option></select><p>कैमरा चुनी हुई एक्सरसाइज के लिए जोड़ों के कोण और शरीर की लाइन का अनुमान लगाएगा। साइड व्यू और पूरा शरीर फ्रेम में रखें।</p><button class="primary" onclick="openPoseCheck()">📷 कैमरा से पोश्चर चेक</button><p class="small">वीडियो फोन पर प्रोसेस होता है; ऐप इसे रिकॉर्ड या अपलोड नहीं करता। रोशनी और कैमरा एंगल से परिणाम बदल सकता है।</p></div>
+ <div id="exercises"></div>
+ <h2>सेशन ट्रैकर</h2><div class="card"><label>आज का वर्कआउट</label><select id="session"><option>Monday – Chest + Triceps</option><option>Wednesday – Back + Biceps</option><option>Friday – Legs + Shoulders</option></select><label>किए गए सेट</label><input id="sets" type="number" min="0" max="30" value="0"><button class="primary" onclick="saveSession()">सेशन सेव करें</button><p class="small" id="sessionMsg"></p></div>
+</section>
+<section id="diet" class="page">
+ <h2>Vegetarian Diet Planner</h2><p class="muted">घर का खाना प्राथमिकता; भोजन छोड़ना नहीं। मात्रा भूख और परिवार के भोजन के अनुसार रखो।</p>
+ <div class="card"><b>सुबह</b><p>दूध 250 ml + केला + भुने चने</p><b>नाश्ता</b><p>बेसन चीला / दाल वाला नाश्ता + दही</p><b>स्कूल लंच</b><p>रोटी + दाल + सब्जी + दही</p><b>स्कूल के बाद</b><p>पकाए हुए सोया चंक्स (लगभग 25–30 g सूखे सोया से) + फल</p><b>कोचिंग ब्रेक</b><p>भुने चने या मूंगफली + फल</p><b>रात</b><p>रोटी/चावल + दाल/सब्जी + दही; कभी-कभी पनीर</p></div>
+ <h2>मंगलवार का व्रत</h2><div class="card"><p>पानी और फल लेते रहो। व्रत खोलने पर लड्डू के साथ दूध/दही और संतुलित भोजन भी लो। उस दिन भारी ट्रेनिंग मत करो।</p><div class="notice">16 साल की उम्र में लंबे समय तक भूखे रहना या पानी रोकना ठीक नहीं। कमजोरी/चक्कर आए तो व्यायाम रोककर अभिभावक को बताओ।</div></div>
+ <div class="notice">यह सामान्य भोजन-ढांचा है, मेडिकल डाइट नहीं। प्रोटीन की जरूरत उम्र, विकास और कुल भोजन पर निर्भर करती है। सप्लीमेंट/क्रिएटिन अभी डॉक्टर/अभिभावक की सलाह के बिना शुरू मत करो।</div>
+</section>
+<section id="progress" class="page">
+ <h2>Progress Tracker</h2><div class="card"><label>तारीख</label><input id="pdate" type="date"><label>वजन (kg) – चाहो तो हर 2–4 हफ्ते में भरना</label><input id="weight" type="number" step=".1" placeholder="जैसे 58"><label>Push-ups (साफ फॉर्म वाले)</label><input id="pushups" type="number" min="0" placeholder="जैसे 8"><label>नोट्स</label><textarea id="notes" rows="2" placeholder="ऊर्जा, नींद, कौन-सी एक्सरसाइज बेहतर हुई"></textarea><button class="primary" onclick="saveProgress()">प्रोग्रेस सेव करें</button></div>
+ <h2>तुम्हारा रिकॉर्ड</h2><div id="records"></div><button class="secondary" onclick="exportData()">डेटा डाउनलोड करें</button>
+</section>
+</main>
+<nav><button class="active" onclick="show('home',this)">⌂<br>होम</button><button onclick="show('workout',this)">✦<br>वर्कआउट</button><button onclick="show('diet',this)">♡<br>डाइट</button><button onclick="show('progress',this)">↗<br>प्रोग्रेस</button></nav>
+<script>
+const plan=[
+["सोमवार","Chest + Triceps","Push-ups, Floor Press, Triceps Extension"],
+["मंगलवार","व्रत + आराम","पानी/फल; भारी ट्रेनिंग नहीं"],
+["बुधवार","Back + Biceps","One-arm Row, Curl, Hammer Curl"],
+["गुरुवार","आराम","हल्की वॉक / मोबिलिटी"],
+["शुक्रवार","Legs + Shoulders","Squat, Lunge, Shoulder Press, Lateral Raise"],
+["शनिवार","हल्का खेल","वॉक या खेल; शरीर थका हो तो आराम"],
+["रविवार","आराम","रिकवरी"]
+];
+const ex=[
+["Push-ups","छाती और ट्राइसेप्स","2 × 6–10","शरीर सीधा; जितने रेप्स साफ फॉर्म में हों।","move"],
+["Dumbbell Floor Press","छाती","2 × 8–12","पीठ के बल लेटो; कोहनी जमीन को हल्के छुए, फिर ऊपर दबाओ।","move"],
+["One-arm Dumbbell Row","पीठ","2 × 8–12 / side","पीठ न्यूट्रल; डंबल को कमर की ओर खींचो।","move"],
+["Dumbbell Biceps Curl","बाइसेप्स","2 × 8–12","कोहनी शरीर के पास; झटका मत दो।","curl"],
+["Hammer Curl","बाइसेप्स/फोरआर्म","2 × 8–12","हथेलियां एक-दूसरे की ओर रखें।","curl"],
+["Goblet Squat","पैर","2 × 8–12","कुर्सी तक बैठने जैसा; घुटने पैर की दिशा में।","squat"],
+["Reverse Lunge","पैर/ग्लूट्स","2 × 6–10 / side","पीछे कदम; संतुलन बनाए रखो।","squat"],
+["Standing Shoulder Press","कंधे","2 × 8–10","हल्का वजन; कमर पीछे न मोड़ो।","move"],
+["Lateral Raise","कंधे","2 × 10–12","बहुत हल्का वजन; कंधे की ऊंचाई तक।","move"],
+["Glute Bridge","ग्लूट्स","2 × 10–15","पैर जमीन पर; कूल्हे ऊपर उठाओ।","squat"],
+["Plank","कोर","2 × 15–30 sec","शरीर सीधी लाइन में; सांस लेते रहो।","move"]
+];
+function demo(type){let cls=type==='squat'?'squat':type==='curl'?'curl':'moving';return `<div class="demo"><svg viewBox="0 0 90 90" aria-label="सरल मूवमेंट एनिमेशन"><circle cx="45" cy="16" r="7" class="stick"/><g class="${cls}"><path d="M45 24 L45 51 M45 31 L25 43 M45 31 L65 43 M45 51 L30 76 M45 51 L60 76" class="stick"/></g><path d="M12 82 H78" stroke="#666" stroke-width="2"/></svg></div>`}
+setModelExercise();
+document.getElementById('exercises').innerHTML=ex.map(e=>`<div class="card exercise">${demo(e[4])}<div><b>${e[0]}</b><div class="small">${e[1]} • ${e[2]}</div><p class="small">${e[3]}</p><button class="secondary" onclick="speakHindi('${e[0]}। ${e[3]} ${e[2]} सेट करें। धीरे करें और सांस लेते रहें।')">🔊 निर्देश सुनें</button></div></div>`).join('');
+const dayNames=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const todayName=dayNames[new Date().getDay()];
+let todayPlan=plan.find(x=>x[0].toLowerCase()===todayName.toLowerCase());
+document.getElementById('today').innerHTML=`<b>${todayPlan[0]} — ${todayPlan[1]}</b><p class="muted">${todayPlan[2]}</p>`;
+document.getElementById('week').innerHTML=plan.map(p=>`<div class="day"><b>${p[0]}</b><span class="muted">${p[1]}</span></div>`).join('');
+function speakHindi(t){if(window.RosevaAndroid){RosevaAndroid.speak(t);return;}if('speechSynthesis' in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';speechSynthesis.speak(u);}}
+function stopHindi(){if(window.RosevaAndroid)RosevaAndroid.stopSpeak();if('speechSynthesis' in window)speechSynthesis.cancel();}
+function openPoseCheck(){let e=document.getElementById("poseExercise").value;if(window.RosevaAndroid)RosevaAndroid.openPose(e);else alert("कैमरा पोश्चर चेक Android ऐप में उपलब्ध है।");}
+function setModelExercise(){let e=document.getElementById("modelExercise").value;let m=document.getElementById("humanModel");m.dataset.exercise=e.toLowerCase();m.style.animationDuration=e.includes("Curl")?"2.2s":"3s";document.getElementById("modelStage").setAttribute("aria-label",e+" 3D movement preview");}
+function show(id,btn){document.querySelectorAll('section.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');if(id==='progress')renderRecords()}
+function get(key){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return []}}
+function saveSession(){let a=get('sessions');a.push({date:new Date().toISOString().slice(0,10),session:document.getElementById('session').value,sets:document.getElementById('sets').value});localStorage.setItem('sessions',JSON.stringify(a));document.getElementById('sessionMsg').textContent='सेशन इस डिवाइस पर सेव हो गया।'}
+function saveProgress(){let a=get('progress');a.push({date:document.getElementById('pdate').value||new Date().toISOString().slice(0,10),weight:document.getElementById('weight').value,pushups:document.getElementById('pushups').value,notes:document.getElementById('notes').value});localStorage.setItem('progress',JSON.stringify(a));renderRecords();alert('प्रोग्रेस सेव हो गई।')}
+function renderRecords(){let a=get('progress');document.getElementById('records').innerHTML=a.length?a.slice().reverse().map(r=>`<div class="card"><b>${r.date}</b><p class="small">वजन: ${r.weight||'—'} kg • Push-ups: ${r.pushups||'—'}</p><p class="small">${r.notes||''}</p></div>`).join(''):'<p class="muted">अभी कोई रिकॉर्ड नहीं।</p>'}
+function exportData(){let blob=new Blob([JSON.stringify({progress:get('progress'),sessions:get('sessions')},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='roseva-fitness-data.json';a.click();URL.revokeObjectURL(a.href)}
+document.getElementById('pdate').value=new Date().toISOString().slice(0,10);
+</script></body></html>
